@@ -43,3 +43,8 @@ next-env.d.ts
 
 .vercel
 flywire-snapshot-*
+
+# cloudflare / opennext
+.open-next
+.wrangler
+.dev.vars*

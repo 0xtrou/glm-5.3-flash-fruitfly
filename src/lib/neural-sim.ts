@@ -25,6 +25,7 @@ const REVEAL_SECONDS = 0.8;
 /** re-exported single source of truth — see data-version.ts */
 export { DATA_VERSION } from "./data-version";
 import { DATA_VERSION } from "./data-version";
+import { BASE_PATH } from "./site";
 
 function gauss(): number {
   let u = 0;
@@ -89,7 +90,7 @@ export class NeuralSim {
   private datasetUrl: string;
 
   constructor(datasetUrl: string | null = null) {
-    this.datasetUrl = datasetUrl ?? "/data/fly-neurons.json";
+    this.datasetUrl = datasetUrl ?? `${BASE_PATH}/data/fly-neurons.json`;
     this.buildProcedural();
   }
 
@@ -421,8 +422,8 @@ export class NeuralSim {
 export const TOTAL_SOMATA = 139255; // FlyWire FAFB v783 proofread neurons — all of them simulated
 
 /** Two independent brains — one per fly, each with its own real neurons + dynamics. */
-export const flywireSim = new NeuralSim("/data/fly-neurons-wire.json");
-export const janeliaSim = new NeuralSim("/data/fly-neurons-janelia.json");
+export const flywireSim = new NeuralSim(`${BASE_PATH}/data/fly-neurons-wire.json`);
+export const janeliaSim = new NeuralSim(`${BASE_PATH}/data/fly-neurons-janelia.json`);
 let booted = false;
 export function bootNeuralSims() {
   if (booted) return; // strict-mode double effects must not adopt twice

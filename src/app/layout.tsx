@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { Be_Vietnam_Pro, Geist_Mono } from "next/font/google";
+import PostHogInit from "@/components/PostHogInit";
+import { BASE_PATH, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const beVietnam = Be_Vietnam_Pro({
@@ -15,7 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://flytape.solo.engineer"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: SITE_URL },
   title: {
     default: "FLYTAPE — Two Trained Fly Brains Generating Live Music",
     template: "%s · FLYTAPE",
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
   authors: [{ name: "The Connectome Crew" }],
   openGraph: {
     type: "website",
-    url: "https://flytape.solo.engineer",
+    url: SITE_URL,
     siteName: "FLYTAPE",
     title: "FLYTAPE — Two Trained Fly Brains Generating Live Music",
     description:
@@ -61,14 +63,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         {children}
-        <Analytics />
-        {/* this app registers no service worker — any SW on this origin is a
-            leftover from another app and serves stale chunks forever */}
+        <PostHogInit />
+        {/* this app registers no service worker — any SW scoped to our path is a
+            leftover and serves stale chunks forever. The origin is shared with
+            other apps, so only touch registrations under BASE_PATH and leave
+            other apps' SWs and caches alone. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){return r.unregister()})})}" +
-              "if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){return caches.delete(k)})})}",
+              "if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(new URL(r.scope).pathname.indexOf('" +
+              BASE_PATH +
+              "/')===0)r.unregister()})})}",
           }}
         />
       </body>

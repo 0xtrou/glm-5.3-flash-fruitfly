@@ -126,7 +126,7 @@ export default function OpengraphImage() {
             display: "flex",
           }}
         >
-          flytape.solo.engineer
+          opensource.solo.engineer/flytape
         </div>
       </div>
     ),

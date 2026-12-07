@@ -19,6 +19,8 @@ import {
   JANELIA_TRACK_F, JANELIA_TRACK_G, JANELIA_TRACK_H, JANELIA_TRACK_I,
 } from "./brain/corpus";
 import { DATA_VERSION } from "./data-version";
+import { BASE_PATH } from "./site";
+import { fetchLargeBinary } from "./fetch-large";
 import type { Corpus } from "./brain/corpus";
 import type { LIFBrain } from "./brain/core";
 
@@ -253,7 +255,7 @@ function shapeIntoMorphology(
 }
 
 async function fetchMorphology(fly: string): Promise<MorphologyDonor> {
-  return (await (await fetch(`/data/fly-neurons-${fly}.json?v=${DATA_VERSION}`)).json()) as MorphologyDonor;
+  return (await (await fetch(`${BASE_PATH}/data/fly-neurons-${fly}.json?v=${DATA_VERSION}`)).json()) as MorphologyDonor;
 }
 
 interface VisualBundle {
@@ -266,10 +268,10 @@ interface VisualBundle {
 
 async function load(): Promise<{ topoData: FlywireTopology; visuals: Record<Fly, VisualBundle> }> {
   const [topoData, ambient, ww, wj, morphW, morphJ] = await Promise.all([
-    parseTopology((await (await fetch(`/data/flywire-topology.bin?v=${DATA_VERSION}`)).arrayBuffer())),
-    (await (await fetch(`/data/flywire-ambient.json?v=${DATA_VERSION}`)).json()) as Record<string, unknown>,
-    parseWeights((await (await fetch(`/data/flywire-weights-wire.bin?v=${DATA_VERSION}`)).arrayBuffer())).w,
-    parseWeights((await (await fetch(`/data/flywire-weights-janelia.bin?v=${DATA_VERSION}`)).arrayBuffer())).w,
+    parseTopology(await fetchLargeBinary(`${BASE_PATH}/data/flywire-topology.bin`, DATA_VERSION)),
+    (await (await fetch(`${BASE_PATH}/data/flywire-ambient.json?v=${DATA_VERSION}`)).json()) as Record<string, unknown>,
+    parseWeights((await (await fetch(`${BASE_PATH}/data/flywire-weights-wire.bin?v=${DATA_VERSION}`)).arrayBuffer())).w,
+    parseWeights((await (await fetch(`${BASE_PATH}/data/flywire-weights-janelia.bin?v=${DATA_VERSION}`)).arrayBuffer())).w,
     fetchMorphology("wire"),
     fetchMorphology("janelia"),
   ]);

@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useGame, statusFor } from "@/lib/game-store";
 import { AudioLines, Brain, Bug } from "lucide-react";
 import { audioEngine } from "@/lib/audio-engine";
+import { BASE_PATH } from "@/lib/site";
 import { flywireSim, janeliaSim, bootNeuralSims } from "@/lib/neural-sim";import { NeuralPanel } from "./neural-panel";
 import { FaderPanel } from "./fader-panel";
 import { AuditLog } from "./audit-log";
@@ -107,7 +108,7 @@ export function FlytapeApp() {
                 className="flex items-center gap-3 text-2xl font-black tracking-tight text-emerald-300 md:text-3xl"
                 style={{ textShadow: "0 0 18px rgba(52,211,153,0.45)" }}
               >
-                <img src="/logo.svg" alt="FLYTAPE logo" className="h-11 w-11 drop-shadow-[0_0_12px_rgba(52,211,153,0.5)] md:h-12 md:w-12" />
+                <img src={`${BASE_PATH}/logo.svg`} alt="FLYTAPE logo" className="h-11 w-11 drop-shadow-[0_0_12px_rgba(52,211,153,0.5)] md:h-12 md:w-12" />
                 FLYTAPE
               </h1>
               <nav className="truncate text-sm font-black tracking-[0.12em] text-slate-100 md:text-lg">
