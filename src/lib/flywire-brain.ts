@@ -10,6 +10,8 @@
  * connections with neurotransmitter-derived signs.
  */
 import { LIFBrain } from "./brain/core";
+import { BASE_PATH } from "./site";
+import { fetchLargeBinary } from "./fetch-large";
 
 export interface FlywireTopology {
   n: number;
@@ -70,13 +72,11 @@ export function parseWeights(buf: ArrayBuffer): { w: Float32Array; scale: number
 }
 
 export async function loadFlywireTopology(version: number): Promise<FlywireTopology> {
-  const res = await fetch(`/data/flywire-topology.bin?v=${version}`);
-  if (!res.ok) throw new Error(`flywire topology HTTP ${res.status}`);
-  return parseTopology(await res.arrayBuffer());
+  return parseTopology(await fetchLargeBinary(`${BASE_PATH}/data/flywire-topology.bin`, version));
 }
 
 export async function loadFlywireWeights(fly: "wire" | "janelia", version: number): Promise<Float32Array> {
-  const res = await fetch(`/data/flywire-weights-${fly}.bin?v=${version}`);
+  const res = await fetch(`${BASE_PATH}/data/flywire-weights-${fly}.bin?v=${version}`);
   if (!res.ok) throw new Error(`flywire weights HTTP ${res.status}`);
   return parseWeights(await res.arrayBuffer()).w;
 }
