@@ -7,9 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "preview": "opennextjs-cloudflare build && node scripts/split-large-assets.mjs && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && node scripts/split-large-assets.mjs && opennextjs-cloudflare deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:check": "node scripts/deploy.mjs check"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -28,7 +27,6 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -37,10 +35,9 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",
-    "typescript": "^5",
-    "wrangler": "^4.171.0"
+    "typescript": "^5"
   },
-  "description": "FLYTAPE — two spiking fly brains (real Drosophila morphology, reward-modulated STDP) generating every note of a live set from their own spikes",
+  "description": "FLYTAPE \u2014 two spiking fly brains (real Drosophila morphology, reward-modulated STDP) generating every note of a live set from their own spikes",
   "license": "MIT",
   "homepage": "https://opensource.solo.engineer/flytape"
 }

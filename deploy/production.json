@@ -1,0 +1,58 @@
+{
+  "$comment": "Every resource this repo owns. Applied by scripts/deploy.mjs, diffed live by `check`. Ids are not secrets; no secret values live here. Deploys are manual (Vercel CLI), the Git link is disconnected.",
+  "public_urls": [
+    "https://opensource.solo.engineer/flytape"
+  ],
+  "base_path": "/flytape",
+  "vercel": {
+    "team_id": "team_8uJP6ydO0XIry6lzBuHU1VDg",
+    "token_env": "VERCEL_API_KEY",
+    "cli": "vercel@latest",
+    "project": "glm-53-flash-fruitfly",
+    "settings": {
+      "framework": "nextjs",
+      "buildCommand": null,
+      "installCommand": null,
+      "outputDirectory": null,
+      "rootDirectory": null
+    },
+    "domains": [
+      "glm-53-flash-fruitfly.vercel.app"
+    ],
+    "domains_note": "Only the project's own vercel.app alias. The public URL is reached through the solo-opensource index project's rewrites (github.com/0xtrou/solo.engineer packages/opensource/vercel.json). No custom domain belongs here: the legacy hostname is a 301 on solo-legacy-redirects.",
+    "env": [],
+    "git_link": "disconnected"
+  },
+  "cloudflare": {
+    "token_env": "CLOUDFLARE_API_TOKEN",
+    "dns": [
+      {
+        "zone": "solo.engineer",
+        "zone_id": "04c8962c262cd2ceece2fea6271d8c69",
+        "type": "CNAME",
+        "name": "opensource.solo.engineer",
+        "content": "cname.vercel-dns.com",
+        "proxied": true,
+        "$comment": "Host of the public URL. Owned by github.com/0xtrou/solo.engineer (project solo-opensource), which rewrites /flytape to this project."
+      }
+    ]
+  },
+  "retired": {
+    "date": "2026-12-07",
+    "comment": "Moved from Cloudflare Workers to Vercel. Do not recreate.",
+    "workers": [
+      "flytape"
+    ],
+    "routes": [
+      "opensource.solo.engineer/flytape*"
+    ],
+    "legacy_host": "flytape.solo.engineer (now a 301 on solo-legacy-redirects)",
+    "files": [
+      "wrangler.jsonc",
+      "open-next.config.ts",
+      "scripts/split-large-assets.mjs (the 32 MB topology file is served whole on Vercel)",
+      "@opennextjs/cloudflare",
+      "wrangler"
+    ]
+  }
+}
